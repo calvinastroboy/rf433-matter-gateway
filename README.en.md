@@ -21,7 +21,7 @@ A small gateway that turns cheap 433 MHz wireless switches and remotes into Matt
 - **Single press only**: no double press or long press.
 - **No rolling codes**: garage door and car remotes cannot be learned.
 - **Not Matter certified**: it uses the public test credentials, so your app will warn about an uncertified accessory. Every device has the same pairing code; see the [usage guide](docs/usage.md).
-- **Tested with**: Homey. Other Matter controllers should work but have not been verified one by one.
+- **Tested with**: Apple Home (with the [TerncyButtonManager](docs/usage.md#apple-家庭) app, public TestFlight beta) and Homey. Other Matter controllers should work but have not been verified one by one.
 - **ESP32-C3 only**: the PCB has pin assignments for the S3 SuperMini, but the firmware targets the C3.
 
 ## Layout

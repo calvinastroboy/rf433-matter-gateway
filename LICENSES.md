@@ -5,7 +5,7 @@
 | 部分 | 路徑 | 授權 | 全文 |
 |---|---|---|---|
 | 韌體 Firmware | `firmware/` | Apache License 2.0 | [LICENSE](LICENSE) |
-| PCB 設計 Hardware | `hardware/` | CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P-2.0) | <https://ohwr.org/cern_ohl_p_v2.txt> |
+| PCB 設計 Hardware | `hardware/` | CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P-2.0) | [hardware/LICENSE.txt](hardware/LICENSE.txt) |
 | 外殼與文件 Enclosure and docs | `enclosure/`、`docs/`、各 README | Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0) | <https://creativecommons.org/licenses/by-sa/4.0/legalcode> |
 
 ## 第三方元件 Third-party components
