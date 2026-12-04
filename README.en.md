@@ -36,7 +36,7 @@ A small gateway that turns cheap 433 MHz wireless switches and remotes into Matt
 
 ## Quick start
 
-1. Buy the parts in [hardware/BOM.csv](hardware/BOM.csv) and order the PCB with [hardware/rf433-c3_revA_gerber.zip](hardware/rf433-c3_revA_gerber.zip).
+1. Buy the parts in [hardware/BOM.csv](hardware/BOM.csv) and order the PCB with [hardware/rf433-c3_revA1_gerber.zip](hardware/rf433-c3_revA1_gerber.zip).
 2. Print the enclosure: [enclosure/README.md](enclosure/README.md).
 3. Assemble: [docs/assembly.md](docs/assembly.md).
 4. Download `rf433-matter-gateway-vX.Y.Z-full.bin` from Releases and flash it at offset `0x0`:

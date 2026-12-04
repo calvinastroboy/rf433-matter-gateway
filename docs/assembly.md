@@ -12,7 +12,7 @@
 
 | 代號 | 零件 | 數量 |
 |---|---|---|
-| — | RF433-C3 rev A 轉接板 | 1 |
+| — | RF433-C3 轉接板（rev A 或 rev A1） | 1 |
 | U1 | ESP32-C3 SuperMini（附排針） | 1 |
 | U2 | CC1101 433 MHz 模組：EBYTE E07-M1101D-SMA | 1 |
 | J3 | 2×4 母座，2.54 mm，加高型 | 1 |
@@ -28,7 +28,7 @@ J3 要選夠高的母座，讓 CC1101 模組能越過 SuperMini。外殼 v1.3 �
 
 **所有零件都從正面插入，在背面焊接。** 正面是印有 `J1`、`J2`、`USB-C` 的那一面。
 
-如果你的板子是用倉庫裡的 Gerber 做的，背面會印有 J3 的外框和 `<- CC1101 ANT` 字樣，請忽略它，**J3 一樣裝在正面**。原因見 [../hardware/README.md](../hardware/README.md#j3-的安裝面)。
+如果你的板子是用 rev A 的 Gerber 做的，背面會印有 J3 的外框和 `<- CC1101 ANT` 字樣，請忽略它，**J3 一樣裝在正面**。原因見 [../hardware/README.md](../hardware/README.md#j3-的安裝面)。
 
 ## 選購 CC1101 模組
 

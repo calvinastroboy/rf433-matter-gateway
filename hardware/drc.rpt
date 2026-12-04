@@ -1,7 +1,14 @@
 ** Drc report for rf433-c3.kicad_pcb **
-** Created on 2026-11-03T22:10:45+0800 **
+** Created on 2026-12-04T11:16:07+0800 **
 
-** Found 0 DRC violations **
+** Found 2 DRC violations **
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(102.6000 mm, 118.4000 mm): Footprint C1
+    @(102.5000 mm, 107.1900 mm): Footprint J3
+[lib_footprint_mismatch]: Footprint 'PinSocket_2x04_P2.54mm_Vertical' does not match copy in library 'Connector_PinSocket_2.54mm'.
+    Local override; warning
+    @(102.5000 mm, 107.1900 mm): Footprint J3
 
 ** Found 0 unconnected pads **
 

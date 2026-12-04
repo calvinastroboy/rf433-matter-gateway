@@ -36,7 +36,7 @@
 
 ## 快速開始
 
-1. **備料與製板**：依 [hardware/BOM.csv](hardware/BOM.csv) 買零件，把 [hardware/rf433-c3_revA_gerber.zip](hardware/rf433-c3_revA_gerber.zip) 上傳到製板廠。細節見 [hardware/README.md](hardware/README.md)。
+1. **備料與製板**：依 [hardware/BOM.csv](hardware/BOM.csv) 買零件，把 [hardware/rf433-c3_revA1_gerber.zip](hardware/rf433-c3_revA1_gerber.zip) 上傳到製板廠。細節見 [hardware/README.md](hardware/README.md)。
 2. **列印外殼**：見 [enclosure/README.md](enclosure/README.md)。
 3. **組裝**：見 [docs/assembly.md](docs/assembly.md)。
 4. **燒錄韌體**：從 Releases 下載 `rf433-matter-gateway-vX.Y.Z-full.bin`，依 [docs/flashing.md](docs/flashing.md) 燒錄。
