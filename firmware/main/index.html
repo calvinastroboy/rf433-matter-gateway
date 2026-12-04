@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RF433 Matter 閘道</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #fff; --text: #1c2128; --muted: #667080; --line: #e3e6ea;
+    --accent: #1f6feb; --ok: #1a7f37; --warn: #9a6700; --err: #cf222e;
+    --ok-bg: #e6f4ea; --warn-bg: #fff4d6; --err-bg: #fde8ea; --info-bg: #e8f0fe;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1216; --card: #181c22; --text: #e6e9ee; --muted: #8b95a3; --line: #2a303a;
+      --accent: #5b9dff; --ok: #56c271; --warn: #e0b341; --err: #ff7b83;
+      --ok-bg: #14301d; --warn-bg: #3a2f10; --err-bg: #3d181c; --info-bg: #14253f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 -apple-system, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 16px; }
+  h1 { font-size: 20px; margin: 0; }
+  h2 { font-size: 15px; margin: 0 0 12px; }
+  .badge { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); }
+  .badge.bad { background: var(--err-bg); color: var(--err); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .row:first-of-type { border-top: 0; }
+  .row .name { font-weight: 600; overflow-wrap: anywhere; }
+  .row .grow { flex: 1; min-width: 0; }
+  .row.hit { background: var(--ok-bg); margin: 0 -8px; padding: 10px 8px; border-radius: 8px; }
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  button, input { font: inherit; }
+  button { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 7px;
+    padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.danger { color: var(--err); }
+  button.confirm { background: var(--err); border-color: var(--err); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  input[type=text], input[type=password] { border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    border-radius: 7px; padding: 7px 10px; width: 100%; min-width: 0; }
+  input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .line { display: flex; gap: 8px; }
+  .line input { flex: 1; }
+  .note { border-radius: 8px; padding: 9px 12px; margin-top: 12px; background: var(--info-bg); }
+  .note.l2 { background: var(--ok-bg); color: var(--ok); }
+  .note.l3 { background: var(--warn-bg); color: var(--warn); }
+  .note.l4 { background: var(--err-bg); color: var(--err); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  code { font: 13px ui-monospace, Consolas, monospace; }
+  .big { font: 600 20px ui-monospace, Consolas, monospace; letter-spacing: 1px; }
+  .stack > * + * { margin-top: 12px; }
+  .hidden { display: none; }
+  #login { max-width: 380px; margin: 12vh auto 0; }
+  .err { color: var(--err); font-size: 13px; min-height: 20px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <section id="login" class="card hidden">
+    <h1 id="loginTitle">RF433 Matter 閘道</h1>
+    <p id="loginHelp" class="muted"></p>
+    <form id="loginForm" class="stack">
+      <input type="password" id="loginPassword" autocomplete="current-password" placeholder="管理密碼">
+      <input type="password" id="loginConfirm" class="hidden" autocomplete="new-password" placeholder="再輸入一次">
+      <button class="primary" type="submit" id="loginButton">登入</button>
+    </form>
+    <div class="err" id="loginError"></div>
+  </section>
+
+  <div id="app" class="hidden">
+    <header>
+      <h1>RF433 Matter 閘道</h1>
+      <span class="badge" id="radioBadge">433 接收器</span>
+      <span class="badge" id="matterBadge">Matter</span>
+    </header>
+
+    <section class="card">
+      <h2>開關 <span class="muted" id="count"></span></h2>
+      <div id="switches"></div>
+      <p class="muted hidden" id="empty">還沒有開關。在下面輸入名稱後開始學習。</p>
+    </section>
+
+    <section class="card">
+      <h2>加入開關</h2>
+      <div class="line">
+        <input type="text" id="newName" maxlength="32" placeholder="開關名稱，例如：辦公室門口">
+        <button class="primary" id="learnButton">開始學習</button>
+      </div>
+      <div class="note hidden" id="learnNote"></div>
+      <p class="muted" id="unknown"></p>
+    </section>
+
+    <section class="card">
+      <h2>Matter 配對</h2>
+      <dl>
+        <dt>已配對的控制端</dt><dd id="controllers"></dd>
+        <dt>配對碼</dt><dd><span class="big" id="manual"></span></dd>
+        <dt>QR 內容</dt><dd><code id="qr"></code></dd>
+        <dt>配對模式</dt><dd><span id="window"></span> <button id="pairButton">開啟 15 分鐘</button></dd>
+      </dl>
+      <p class="muted">第一次加入請用手機 App 走藍牙配對。之後要加入其他平台，可在已配對平台裡「分享裝置」，或在這裡開啟配對模式後用上面的配對碼從區域網路加入。</p>
+    </section>
+
+    <section class="card stack">
+      <h2>系統</h2>
+      <dl id="system"></dl>
+      <div>
+        <div class="line">
+          <input type="file" id="firmware" accept=".bin">
+          <button id="updateButton">更新韌體</button>
+        </div>
+        <div class="muted" id="updateNote"></div>
+      </div>
+      <form id="passwordForm" class="line">
+        <input type="password" id="oldPassword" autocomplete="current-password" placeholder="目前密碼">
+        <input type="password" id="nextPassword" autocomplete="new-password" placeholder="新密碼">
+        <button type="submit">變更密碼</button>
+      </form>
+      <div class="muted" id="passwordNote"></div>
+      <div class="actions" style="justify-content:flex-start">
+        <button id="restartButton">重新啟動</button>
+        <button class="danger" id="resetButton">恢復出廠設定</button>
+        <button id="logoutButton">登出</button>
+      </div>
+      <p class="muted">恢復出廠設定會清除 Matter 配對、Wi-Fi、所有開關和管理密碼。</p>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let token = localStorage.getItem('rf433token') || '';
+let setupMode = false, timer = null, renaming = -1, lastPresses = -1, hitUntil = 0, hitSlot = -1;
+
+async function api(path, body, raw) {
+  const opt = { method: body === undefined ? 'GET' : 'POST', headers: { 'X-Auth': token } };
+  if (raw) { opt.body = body; }
+  else if (body !== undefined) { opt.body = JSON.stringify(body); opt.headers['Content-Type'] = 'application/json'; }
+  const res = await fetch(path, opt);
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+  if (res.status === 401 && path !== '/api/login') { showLogin(); throw new Error('unauthorized'); }
+  return data;
+}
+
+function show(el, on) { el.classList.toggle('hidden', !on); }
+
+async function boot() {
+  const info = await api('/api/info').catch(() => ({}));
+  setupMode = !!info.setup;
+  if (info.authorized) startApp(); else showLogin();
+}
+
+function showLogin() {
+  clearInterval(timer);
+  show($('app'), false); show($('login'), true);
+  show($('loginConfirm'), setupMode);
+  $('loginHelp').textContent = setupMode ? '第一次使用，請設定管理密碼（至少 6 個字元）。' : '請輸入管理密碼。';
+  $('loginButton').textContent = setupMode ? '設定密碼' : '登入';
+  $('loginPassword').focus();
+}
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const password = $('loginPassword').value;
+  if (setupMode && password !== $('loginConfirm').value) { $('loginError').textContent = '兩次輸入的密碼不一樣。'; return; }
+  const data = await api(setupMode ? '/api/setup' : '/api/login', { password });
+  if (data.ok) {
+    token = data.token; localStorage.setItem('rf433token', token);
+    setupMode = false; $('loginPassword').value = $('loginConfirm').value = ''; $('loginError').textContent = '';
+    startApp();
+  } else { $('loginError').textContent = data.error || '登入失敗。'; }
+});
+
+function startApp() {
+  show($('login'), false); show($('app'), true);
+  refresh(); clearInterval(timer); timer = setInterval(refresh, 1000);
+}
+
+function ago(s) {
+  if (s < 60) return s + ' 秒前';
+  if (s < 3600) return Math.floor(s / 60) + ' 分鐘前';
+  return Math.floor(s / 3600) + ' 小時前';
+}
+
+function button(text, cls, onclick) {
+  const b = document.createElement('button');
+  b.textContent = text; if (cls) b.className = cls; b.onclick = onclick; return b;
+}
+
+// A destructive button asks once more instead of acting on the first click.
+function twoStep(b, label, action) {
+  b.onclick = () => {
+    if (b.classList.contains('confirm')) { action(); return; }
+    const before = b.textContent;
+    b.textContent = label; b.classList.add('confirm');
+    setTimeout(() => { b.textContent = before; b.classList.remove('confirm'); }, 4000);
+  };
+}
+
+function renderSwitches(s) {
+  if (renaming >= 0) return; // don't redraw while a name is being edited
+  const box = $('switches'); box.textContent = '';
+  for (const sw of s.switches) {
+    const row = document.createElement('div');
+    row.className = 'row' + (sw.id === hitSlot && Date.now() < hitUntil ? ' hit' : '');
+    const info = document.createElement('div'); info.className = 'grow';
+    const name = document.createElement('div'); name.className = 'name'; name.textContent = sw.name;
+    const sub = document.createElement('div'); sub.className = 'muted';
+    sub.textContent = sw.code + (s.activity.last === sw.id ? '　最近按下：' + ago(s.activity.last_age) : '');
+    info.append(name, sub);
+    const actions = document.createElement('div'); actions.className = 'actions';
+    const del = button('刪除', 'danger');
+    twoStep(del, '確定刪除', async () => { await api('/api/switch', { id: sw.id, action: 'remove' }); refresh(); });
+    actions.append(
+      button('測試', '', async () => { await api('/api/switch', { id: sw.id, action: 'test' }); refresh(); }),
+      button('改名', '', () => startRename(row, sw)),
+      del);
+    row.append(info, actions); box.append(row);
+  }
+  show($('empty'), s.switches.length === 0);
+  $('count').textContent = s.switches.length + ' / ' + s.max;
+}
+
+function startRename(row, sw) {
+  renaming = sw.id; row.textContent = '';
+  const input = document.createElement('input'); input.type = 'text'; input.maxLength = 32; input.value = sw.name;
+  const done = () => { renaming = -1; refresh(); };
+  const save = async () => {
+    if (input.value.trim()) await api('/api/switch', { id: sw.id, action: 'rename', name: input.value.trim() });
+    done();
+  };
+  input.onkeydown = e => { if (e.key === 'Enter') save(); if (e.key === 'Escape') done(); };
+  const actions = document.createElement('div'); actions.className = 'actions';
+  actions.append(button('儲存', 'primary', save), button('取消', '', done));
+  const grow = document.createElement('div'); grow.className = 'grow'; grow.append(input);
+  row.append(grow, actions); input.focus(); input.select();
+}
+
+function renderSystem(s) {
+  const y = s.system, rows = [
+    ['韌體版本', y.version],
+    ['已運作', ago(y.uptime).replace('前', '')],
+    ['Wi-Fi', y.wifi ? y.wifi + '（' + y.wifi_rssi + ' dBm）' : '未連線'],
+    ['433 接收器', y.radio ? '正常（底噪 ' + y.radio_rssi + ' dBm）' : '沒有偵測到 CC1101'],
+    ['可用記憶體', Math.round(y.heap / 1024) + ' KB（最低 ' + Math.round(y.heap_min / 1024) + ' KB）'],
+  ];
+  const dl = $('system'); dl.textContent = '';
+  for (const [k, v] of rows) {
+    const dt = document.createElement('dt'); dt.textContent = k;
+    const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd);
+  }
+}
+
+async function refresh() {
+  let s;
+  try { s = await api('/api/state'); } catch (e) { return; }
+  if (!s.switches) return;
+  if (lastPresses >= 0 && s.activity.presses !== lastPresses) { hitSlot = s.activity.last; hitUntil = Date.now() + 2000; }
+  lastPresses = s.activity.presses;
+  renderSwitches(s);
+
+  const l = s.learn, note = $('learnNote');
+  show(note, !!l.message);
+  note.className = 'note l' + l.level + (l.message ? '' : ' hidden');
+  note.textContent = l.message + (l.active ? '（剩 ' + l.remaining + ' 秒）' : '');
+  $('learnButton').textContent = l.active ? '取消' : '開始學習';
+  $('learnButton').className = l.active ? '' : 'primary';
+  $('learnButton').dataset.active = l.active ? '1' : '';
+  $('unknown').textContent = s.activity.unknown
+    ? '最近收到但未加入的訊號：' + s.activity.unknown + '（' + ago(s.activity.unknown_age) + '）' : '';
+
+  const m = s.matter;
+  $('controllers').textContent = m.controllers + ' 個';
+  $('manual').textContent = (m.manual || '').replace(/^(\d{4})(\d{3})(\d{4})$/, '$1-$2-$3');
+  $('qr').textContent = m.qr || '';
+  $('window').textContent = m.window ? '開啟中' : '已關閉';
+  show($('pairButton'), !m.window);
+  $('radioBadge').className = 'badge' + (s.system.radio ? '' : ' bad');
+  $('radioBadge').textContent = s.system.radio ? '433 接收器正常' : '433 接收器異常';
+  $('matterBadge').className = 'badge' + (m.controllers ? '' : ' bad');
+  $('matterBadge').textContent = m.controllers ? 'Matter 已配對 ' + m.controllers + ' 個控制端' : 'Matter 尚未配對';
+  renderSystem(s);
+}
+
+$('learnButton').onclick = async () => {
+  if ($('learnButton').dataset.active) { await api('/api/learn/cancel', {}); refresh(); return; }
+  const data = await api('/api/learn', { name: $('newName').value.trim() });
+  if (data.ok) { $('newName').value = ''; }
+  else { const n = $('learnNote'); n.className = 'note l4'; n.textContent = data.error || '無法開始學習。'; }
+  refresh();
+};
+$('newName').onkeydown = e => { if (e.key === 'Enter') $('learnButton').click(); };
+$('pairButton').onclick = async () => { await api('/api/pairing', {}); refresh(); };
+$('restartButton').onclick = async () => { await api('/api/restart', {}); $('restartButton').textContent = '重新啟動中…'; };
+twoStep($('resetButton'), '確定清除全部', async () => { await api('/api/factory-reset', {}); $('resetButton').textContent = '已清除，重新啟動中…'; });
+$('logoutButton').onclick = () => { token = ''; localStorage.removeItem('rf433token'); showLogin(); };
+
+$('updateButton').onclick = async () => {
+  const file = $('firmware').files[0], note = $('updateNote');
+  if (!file) { note.textContent = '請先選擇韌體檔（.bin）。'; return; }
+  $('updateButton').disabled = true; note.textContent = '上傳中，請不要關閉頁面或斷電…';
+  try {
+    const data = await api('/api/update', file, true);
+    note.textContent = data.ok ? '更新完成，網關正在重新啟動。' : (data.error || '更新失敗。');
+  } catch (e) { note.textContent = '上傳失敗，韌體沒有變更。'; }
+  $('updateButton').disabled = false;
+};
+
+$('passwordForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const data = await api('/api/password', { old: $('oldPassword').value, new: $('nextPassword').value });
+  if (data.ok) { token = data.token; localStorage.setItem('rf433token', token); $('oldPassword').value = $('nextPassword').value = ''; }
+  $('passwordNote').textContent = data.ok ? '密碼已變更。' : (data.error || '變更失敗。');
+});
+
+boot();
+</script>
+</body>
+</html>

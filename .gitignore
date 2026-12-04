@@ -1,0 +1,29 @@
+# ESP-IDF
+firmware/build/
+firmware/managed_components/
+firmware/sdkconfig
+firmware/sdkconfig.old
+*.log
+
+# KiCad
+*-backups/
+*.kicad_prl
+*.lck
+fp-info-cache
+~*.lck
+
+# Enclosure generator output
+enclosure/source/out/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets (never commit)
+secrets.yaml
+.env
+
+# OS
+.DS_Store
+Thumbs.db

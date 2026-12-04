@@ -1,0 +1,12 @@
+signal,cc1101_pin,socket_pin,esp32c3_supermini_gpio,esp32s3_supermini_gpio,note
+GND,1,J2-2,GND,GND,
+VCC 3V3,2,J2-3,3V3,3V3,C1 10uF + C2 100nF near CC1101 VCC
+GDO0,3,J1-3,GPIO7,GPIO1,wired but not used by firmware v1.0.1 (reserved for transmit)
+CSN,4,J2-8,GPIO0,GPIO9,
+SCK,5,J2-4,GPIO4,GPIO13,
+MOSI,6,J2-5,GPIO3,GPIO12,
+MISO/GDO1,7,J2-7,GPIO1,GPIO10,
+GDO2 (RX data),8,J1-6,GPIO10,GPIO4,demodulated receive data read by the firmware
+NC,-,J2-1,5V,5V,not used
+NC,-,J2-6,GPIO2,GPIO11,C3 strapping - left open
+NC,-,J1-1/2/4/5/7/8/9,-,-,C3 board has 8 pins per row; pin 9 only on S3
