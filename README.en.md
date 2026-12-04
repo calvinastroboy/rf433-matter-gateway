@@ -4,6 +4,8 @@
 
 A small gateway that turns cheap 433 MHz wireless switches and remotes into Matter buttons. The hardware is an ESP32-C3 SuperMini plus a CC1101 module. The PCB, 3D-printed enclosure, firmware and flashing instructions are all open source.
 
+![Assembled gateway](docs/images/assembled_powered.jpg)
+
 ![Enclosure](enclosure/previews/01_iso_assembled.png)
 
 ## What it does

@@ -4,6 +4,8 @@
 
 把便宜的 433 MHz 無線開關／遙控器變成 Matter 按鈕的小閘道。硬體是 ESP32-C3 SuperMini 加 CC1101 模組，PCB、3D 列印外殼、韌體和燒錄方法全部開源。
 
+![組裝完成的成品](docs/images/assembled_powered.jpg)
+
 ![外殼組合圖](enclosure/previews/01_iso_assembled.png)
 
 ## 它能做什麼
