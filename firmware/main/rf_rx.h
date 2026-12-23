@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-2.1-or-later
+// Interface for the receiver; see rf_rx.cpp and repository LICENSES.md.
 // 433 MHz remote decoder: turns the CC1101's demodulated data pin into (protocol, code) frames.
 #pragma once
 

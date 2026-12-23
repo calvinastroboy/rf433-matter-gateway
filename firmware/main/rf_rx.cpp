@@ -1,3 +1,10 @@
+// SPDX-License-Identifier: LGPL-2.1-or-later
+// Receiver adapted from rc-switch protocol timing and receive method.
+// Upstream copyright (c) 2011 Suat Özgür and rc-switch contributors.
+// https://github.com/sui77/rc-switch/blob/master/RCSwitch.cpp
+// Adapted for ESP-IDF GPIO interrupts, FreeRTOS queues, fixed-code receive (2026-12-04).
+// See repository LICENSES.md and LICENSES/LGPL-2.1-or-later.txt.
+
 #include "rf_rx.h"
 
 #include <driver/gpio.h>

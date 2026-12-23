@@ -1,6 +1,6 @@
 ref,qty,part,footprint,est_unit_usd,note
 J1 J2,2,1x8 pin header 2.54mm (supplied with the SuperMini),PinSocket_1x09_P2.54mm_Vertical,0,SuperMini is soldered directly on the front side; female sockets also fit but add height
-J3,1,2x4 female header 2.54mm tall type (front side),PinSocket_2x04_P2.54mm_Vertical,0.10,mount on the FRONT side despite the KiCad file; module board sits about 13 mm above the carrier
+J3,1,2x4 female header 2.54mm tall type (front side),PinSocket_2x04_P2.54mm_Vertical,0.10,mount on the FRONT side; ignore rear silkscreen on rev A; module board sits about 13 mm above the carrier
 C1,1,10uF 16V electrolytic radial D4 P1.5,CP_Radial_D4.0mm_P1.50mm,0.03,
 C2,1,100nF ceramic disc P2.5,C_Disc_D3.0mm_W1.6mm_P2.50mm,0.02,
 U1,1,ESP32-C3 SuperMini,-,2.5,soldered to J1/J2 with its pin headers

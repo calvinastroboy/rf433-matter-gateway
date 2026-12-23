@@ -8,7 +8,7 @@ import build_enclosure_revA_v1_3 as ba
 from render_previews_revA_v1_3 import make_reference_revA_meshes
 
 D = Path(__file__).parent
-base = trimesh.load(D / "rf433_revA_v1_3_base.stl"); lid = trimesh.load(D / "rf433_revA_v1_3_lid.stl")
+base = trimesh.load(ba.OUT / "rf433_revA_v1_3_base.stl"); lid = trimesh.load(ba.OUT / "rf433_revA_v1_3_lid.stl")
 out = {"watertight": {"base": bool(base.is_watertight), "lid": bool(lid.is_watertight)}}
 
 def overhang(m, flip):
@@ -55,4 +55,4 @@ def runs(x, z):
 out["joint_probe_X14_Z3.0"] = runs(14.0, 3.0)
 out["joint_probe_X8_bumpZ"] = runs(8.0, ba.BUMP_Z)
 print(json.dumps(out, indent=1))
-(D / "verify_v1_3.json").write_text(json.dumps(out, indent=2))
+(ba.OUT / "verify_v1_3.json").write_text(json.dumps(out, indent=2))

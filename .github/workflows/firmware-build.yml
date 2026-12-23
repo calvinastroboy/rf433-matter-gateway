@@ -1,0 +1,27 @@
+name: Firmware build verification
+on:
+  push:
+    branches: [main, 'chore/public-beta-prep-20261223']
+    paths: ['firmware/**', '.github/workflows/firmware-build.yml']
+  pull_request:
+    paths: ['firmware/**', '.github/workflows/firmware-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build ESP32-C3 with pinned ESP-IDF
+        run: |
+          docker run --rm -v "$PWD:/project" -w /project/firmware espressif/idf:v5.5.6 bash -c 'git config --global --add safe.directory /project && idf.py -D IDF_TARGET=esp32c3 build && idf.py merge-bin'
+      - name: Verify images (no public binary publication)
+        run: |
+          test -s firmware/build/rf433_matter_gateway.bin
+          test -s firmware/build/merged-binary.bin
+          git diff --exit-code -- firmware/dependencies.lock
+          sha256sum firmware/build/rf433_matter_gateway.bin firmware/build/merged-binary.bin

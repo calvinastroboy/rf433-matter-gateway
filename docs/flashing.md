@@ -1,5 +1,7 @@
 # 燒錄韌體
 
+> 目前為 DIY Beta 原始碼版本，無已驗證的預編譯 Release。請先依 [firmware/README.md](../firmware/README.md) 在備用板自行編譯；以下檔名為後續發布格式，並非現有下載檔。
+
 ## 需要準備
 
 - 組裝好的閘道，或至少一塊 ESP32-C3 SuperMini

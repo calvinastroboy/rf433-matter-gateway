@@ -2,11 +2,13 @@
 
 [繁體中文](README.md)
 
-A small gateway that turns cheap 433 MHz wireless switches and remotes into Matter buttons. The hardware is an ESP32-C3 SuperMini plus a CC1101 module. The PCB, 3D-printed enclosure, firmware and flashing instructions are all open source.
+A small gateway that turns cheap 433 MHz wireless switches and remotes into Matter buttons. The hardware is an ESP32-C3 SuperMini plus a CC1101 module. The PCB, 3D-printed enclosure, firmware and flashing instructions are provided as source files.
 
 ![Assembled gateway](docs/images/assembled_powered.jpg)
 
 ![Enclosure](enclosure/previews/01_iso_assembled.png)
+
+**Status: experimental source-only DIY beta. No verified firmware release yet.** Not a certified or security-critical product. See [English quick start](docs/quick-start.en.md), [compatibility](docs/compatibility.md), [security policy](SECURITY.md), and [release checklist](docs/release-checklist.md).
 
 ## What it does
 
@@ -39,11 +41,7 @@ A small gateway that turns cheap 433 MHz wireless switches and remotes into Matt
 1. Buy the parts in [hardware/BOM.csv](hardware/BOM.csv) and order the PCB with [hardware/rf433-c3_revA1_gerber.zip](hardware/rf433-c3_revA1_gerber.zip).
 2. Print the enclosure: [enclosure/README.md](enclosure/README.md).
 3. Assemble: [docs/assembly.md](docs/assembly.md).
-4. Download `rf433-matter-gateway-vX.Y.Z-full.bin` from Releases and flash it at offset `0x0`:
-   ```
-   esptool --chip esp32c3 -p <PORT> erase_flash
-   esptool --chip esp32c3 -p <PORT> write_flash 0x0 rf433-matter-gateway-vX.Y.Z-full.bin
-   ```
+4. Build from source following [firmware instructions](firmware/README.md) and flash a spare board. Verified binaries will appear in [Releases](https://github.com/calvinastroboy/rf433-matter-gateway/releases); none are currently published.
 5. Commission it in your Matter app with the manual pairing code `3497-011-2332`, then open `http://<device ip>/` to set an admin password and learn your switches. See [docs/usage.md](docs/usage.md).
 
 ## Safety and regulations
@@ -54,7 +52,7 @@ A small gateway that turns cheap 433 MHz wireless switches and remotes into Matt
 
 ## Licences
 
-- Firmware: Apache-2.0
+- Firmware: Apache-2.0, except RF decoder (LGPL-2.1-or-later)
 - PCB: CERN-OHL-P v2
 - Enclosure and documentation: CC BY-SA 4.0
 

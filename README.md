@@ -2,11 +2,13 @@
 
 [English](README.en.md)
 
-把便宜的 433 MHz 無線開關／遙控器變成 Matter 按鈕的小閘道。硬體是 ESP32-C3 SuperMini 加 CC1101 模組，PCB、3D 列印外殼、韌體和燒錄方法全部開源。
+把便宜的 433 MHz 無線開關／遙控器變成 Matter 按鈕的小閘道。硬體是 ESP32-C3 SuperMini 加 CC1101 模組，PCB、3D 列印外殼、韌體和燒錄方法均提供原始資料。
 
 ![組裝完成的成品](docs/images/assembled_powered.jpg)
 
 ![外殼組合圖](enclosure/previews/01_iso_assembled.png)
+
+**狀態：DIY Beta 原始碼，尚無已驗證的韌體 Release。** 未認證，不是安全設備。詳見 [相容性](docs/compatibility.md)、[安全政策](SECURITY.md) 與 [驗收清單](docs/release-checklist.md)。
 
 ## 它能做什麼
 
@@ -39,7 +41,7 @@
 1. **備料與製板**：依 [hardware/BOM.csv](hardware/BOM.csv) 買零件，把 [hardware/rf433-c3_revA1_gerber.zip](hardware/rf433-c3_revA1_gerber.zip) 上傳到製板廠。細節見 [hardware/README.md](hardware/README.md)。
 2. **列印外殼**：見 [enclosure/README.md](enclosure/README.md)。
 3. **組裝**：見 [docs/assembly.md](docs/assembly.md)。
-4. **燒錄韌體**：從 Releases 下載 `rf433-matter-gateway-vX.Y.Z-full.bin`，依 [docs/flashing.md](docs/flashing.md) 燒錄。
+4. **燒錄韌體**：目前先依 [firmware/README.md](firmware/README.md) 自行編譯測試。已驗證的 full.bin 與 ota.bin 將於 [Releases](https://github.com/calvinastroboy/rf433-matter-gateway/releases) 提供。
 5. **配對與加入開關**：見 [docs/usage.md](docs/usage.md)。
 
 ## 法規與安全
@@ -50,7 +52,7 @@
 
 ## 授權
 
-- 韌體：Apache-2.0
+- 韌體：Apache-2.0；RF 解碼器 LGPL-2.1-or-later
 - PCB：CERN-OHL-P v2
 - 外殼與文件：CC BY-SA 4.0
 

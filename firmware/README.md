@@ -2,7 +2,7 @@
 
 RF433 Matter 閘道的韌體，以 ESP-IDF 與 [esp-matter](https://github.com/espressif/esp-matter) 寫成，目標晶片是 ESP32-C3（4 MB flash）。
 
-只想使用的話不需要自己編譯，直接依 [../docs/flashing.md](../docs/flashing.md) 燒錄 Releases 裡的檔案即可。
+目前尚無已驗證的預編譯 Release；請使用下方鎖定版本在備用測試板自行編譯。
 
 ## 架構
 
@@ -21,7 +21,7 @@ Matter 裝置結構：一個 Aggregator（橋接器）端點，底下每個開�
 ## 編譯環境
 
 - ESP-IDF **v5.5.x**（作者使用 5.5.6）
-- esp-matter **1.6.1 以上**，由 ESP-IDF 元件管理器自動下載，不需要另外安裝
+- esp-matter **1.6.1**（鎖定），由 ESP-IDF 元件管理器自動下載，不需要另外安裝
 - 鎖定的相依版本記錄在 `dependencies.lock`
 
 先依[官方文件](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/get-started/)安裝 ESP-IDF 並啟用環境。
@@ -40,6 +40,8 @@ idf.py -p <序列埠> flash monitor
 - 序列輸出走 ESP32-C3 內建的 USB（USB Serial/JTAG）。開機記錄裡會印出配對碼和管理網頁的網址。
 
 ## 產生發佈用的檔案
+
+> 樣機驗收和第三方授權分發查核完成前，不應發布預編譯韌體。見 [發布驗收清單](../docs/release-checklist.md)。
 
 編譯完成後，輸出目錄裡的 `rf433_matter_gateway.bin` 就是網頁更新用的檔案。要產生可從位址 `0x0` 一次燒錄的完整映像：
 
