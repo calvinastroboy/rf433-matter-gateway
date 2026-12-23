@@ -10,15 +10,32 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Build ESP32-C3 with pinned ESP-IDF
+      - name: Free unused Android and .NET space on ephemeral hosted runner
         run: |
-          docker run --rm -v "$PWD:/project" -w /project/firmware espressif/idf:v5.5.6 bash -c 'git config --global --add safe.directory /project && idf.py -D IDF_TARGET=esp32c3 build && idf.py merge-bin'
+          df -h /
+          # These SDKs are preinstalled on the disposable GitHub-hosted image,
+          # not part of this ESP32-C3 project or user data.
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          df -h /
+      - name: Install only the ESP32-C3 ESP-IDF v5.5.6 toolchain
+        run: |
+          git clone --depth 1 --branch v5.5.6 --recurse-submodules --shallow-submodules https://github.com/espressif/esp-idf.git "$RUNNER_TEMP/esp-idf"
+          "$RUNNER_TEMP/esp-idf/install.sh" esp32c3
+          df -h /
+      - name: Build and merge initial-flash image
+        working-directory: firmware
+        shell: bash
+        run: |
+          . "$RUNNER_TEMP/esp-idf/export.sh"
+          idf.py -D IDF_TARGET=esp32c3 build
+          idf.py merge-bin
+          df -h /
       - name: Verify images (no public binary publication)
         run: |
           test -s firmware/build/rf433_matter_gateway.bin
